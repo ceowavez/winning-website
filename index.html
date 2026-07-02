@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy 25th Birthday, Winning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-950:#2a0a12;
+    --maroon-900:#3a0f1a;
+    --rose-600:#d94f6e;
+    --rose-500:#e8698a;
+    --pink-400:#f3a6bd;
+    --pink-200:#f9d7e2;
+    --blush-100:#fbe8ec;
+    --cream:#fbf2e9;
+    --ink:#3a1f24;
+    --ink-soft:#6e4a52;
+    --gold:#c98a4b;
+    --white:#ffffff;
+    --shadow-soft: 0 20px 45px rgba(58,15,26,0.18);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Playfair Display', serif; font-weight:700;}
+  .script{font-family:'Cormorant Garamond', serif; font-style:italic;}
+
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+  section{position:relative;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 30px;
+    border-radius:40px;
+    font-size:14px;
+    letter-spacing:.5px;
+    font-weight:500;
+    border:none;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--rose-500),var(--rose-600));
+    color:#fff;
+    box-shadow:0 12px 25px rgba(217,79,110,0.35);
+  }
+  .btn-light{
+    background:#fff;
+    color:var(--rose-600);
+  }
+  .btn svg{width:16px; height:16px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:absolute;
+    top:0; left:0; right:0;
+    z-index:50;
+    padding:32px 0;
+  }
+  header .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Playfair Display',serif;
+    letter-spacing:3px;
+    font-size:14px;
+    color:#fff;
+    font-weight:600;
+  }
+  .logo svg{width:18px;height:18px;}
+  nav ul{
+    display:flex;
+    gap:44px;
+  }
+  nav a{
+    color:rgba(255,255,255,0.85);
+    font-size:12.5px;
+    letter-spacing:2px;
+    font-weight:500;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--pink-400);
+    transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%;}
+
+  .nav-toggle{
+    display:none;
+    width:40px;height:40px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.35);
+    background:rgba(255,255,255,0.06);
+    color:#fff;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+    z-index:70;
+    position:relative;
+  }
+  .nav-toggle svg{width:18px;height:18px;}
+  .nav-toggle .icon-close{display:none;}
+  .nav-toggle.open .icon-open{display:none;}
+  .nav-toggle.open .icon-close{display:block;}
+
+  .nav-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(20,5,10,0.55);
+    z-index:55;
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+  }
+  .nav-overlay.open{
+    display:block;
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  @media (max-width:820px){
+    .nav-toggle{display:flex;}
+    nav{
+      position:fixed;
+      top:0; right:0;
+      height:100vh;
+      width:72%;
+      max-width:300px;
+      background:var(--maroon-950);
+      box-shadow:-14px 0 40px rgba(0,0,0,0.35);
+      padding:110px 34px 40px;
+      transform:translateX(100%);
+      transition:transform .4s cubic-bezier(.65,0,.35,1);
+      z-index:60;
+    }
+    nav.open{transform:translateX(0);}
+    nav ul{
+      flex-direction:column;
+      gap:28px;
+    }
+    nav a{font-size:14px; letter-spacing:1.5px;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 75% 30%, rgba(217,79,110,0.35), transparent 55%),
+      radial-gradient(ellipse at 10% 80%, rgba(217,79,110,0.18), transparent 50%),
+      linear-gradient(160deg, var(--maroon-950) 0%, var(--maroon-900) 55%, #240810 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:140px 0 80px;
+    overflow:hidden;
+  }
+  .hero .container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{
+    color:#fff;
+    font-size:22px;
+    margin-bottom:6px;
+  }
+  .hero-copy .eyebrow svg{width:16px;height:16px; vertical-align:-2px; margin-left:6px;}
+  .hero-copy h1{
+    font-size:clamp(56px, 8vw, 92px);
+    color:var(--rose-500);
+    line-height:1;
+    margin-bottom:22px;
+    text-shadow:0 0 40px rgba(217,79,110,0.4);
+  }
+  .divider{
+    width:150px;
+    height:14px;
+    margin-bottom:26px;
+    opacity:.8;
+  }
+  .hero-copy p{
+    color:rgba(255,255,255,0.75);
+    max-width:420px;
+    line-height:1.8;
+    font-size:15px;
+    margin-bottom:34px;
+  }
+  .hero-photo{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .hero-photo-frame{
+    position:relative;
+    width:100%;
+    max-width:460px;
+    aspect-ratio:4/4.6;
+    border-radius:50% 50% 40% 40% / 55% 55% 45% 45%;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(233,120,140,0.55), rgba(58,15,26,0) 65%),
+      linear-gradient(150deg,#5a1a28,#3a0f1a);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 30px 70px rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.08);
+    overflow:hidden;
+  }
+  .hero-photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 20%;
+  }
+  .hero-photo-frame .placeholder-label{
+    text-align:center;
+    color:rgba(255,255,255,0.55);
+    font-size:13px;
+    letter-spacing:1px;
+    line-height:1.6;
+  }
+  .hero-photo-frame svg{width:60px;height:60px; opacity:.5; margin-bottom:10px;}
+  .hero-blossoms{
+    position:absolute;
+    bottom:-30px;
+    left:-10%;
+    width:120%;
+    text-align:center;
+    font-size:34px;
+    line-height:1;
+    opacity:.9;
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,.4));
+    letter-spacing:6px;
+  }
+  .floating-hearts span{
+    position:absolute;
+    color:var(--rose-500);
+    opacity:.5;
+    font-size:20px;
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-22px) rotate(8deg);}
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:36px; left:50%;
+    transform:translateX(-50%);
+    width:38px;height:38px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.3);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,8px);}
+  }
+
+  /* ---------- About You ---------- */
+  .about{
+    background:var(--blush-100);
+    padding:120px 0;
+  }
+  .about .container{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:70px;
+    align-items:center;
+  }
+  .polaroid-stack{
+    position:relative;
+    height:420px;
+  }
+  .polaroid{
+    position:absolute;
+    width:230px;
+    background:#fff;
+    padding:14px 14px 46px;
+    border-radius:4px;
+    box-shadow:var(--shadow-soft);
+  }
+  .polaroid .pframe{
+    width:100%;
+    aspect-ratio:3/3.6;
+    background:linear-gradient(145deg,#e9c9c1,#c88a86);
+    border-radius:2px;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.75);
+    font-size:11px;
+    letter-spacing:1px;
+    text-align:center;
+    padding:10px;
+    overflow:hidden;
+  }
+  .polaroid .pframe img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .polaroid.p1{ left:0; top:60px; transform:rotate(-9deg); z-index:1;}
+  .polaroid.p2{ left:150px; top:10px; transform:rotate(3deg); z-index:2;}
+  .polaroid.p3{ left:300px; top:70px; transform:rotate(10deg); z-index:1;}
+  .tape{
+    position:absolute;
+    width:70px;height:22px;
+    background:rgba(255,255,255,0.55);
+    top:-10px; left:50%;
+    transform:translateX(-50%) rotate(-4deg);
+  }
+  .heart-badge{
+    position:absolute;
+    left:-10px; bottom:0;
+    width:52px;height:52px;
+    background:var(--rose-500);
+    border-radius:50% 50% 50% 0;
+    transform:rotate(45deg);
+    box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .heart-badge svg{transform:rotate(-45deg); width:20px;height:20px; color:#fff;}
+
+  .eyebrow-label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--rose-600);
+    font-size:13px;
+    letter-spacing:3px;
+    font-weight:600;
+    margin-bottom:16px;
+  }
+  .eyebrow-label::before{
+    content:'';
+    width:26px;height:2px;
+    background:var(--rose-600);
+  }
+  .about-copy h2{
+    font-size:44px;
+    line-height:1.15;
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+  .about-copy p{
+    color:var(--ink-soft);
+    line-height:1.9;
+    font-size:15px;
+    margin-bottom:16px;
+    max-width:430px;
+  }
+  .about-copy .btn{margin-top:14px;}
+
+  /* ---------- Memories timeline ---------- */
+  .memories{
+    background:linear-gradient(180deg,#f6d9de,#f2c9d1);
+    padding:110px 0 90px;
+  }
+  .memories .container{
+    display:grid;
+    grid-template-columns:0.85fr 1.6fr;
+    gap:50px;
+    align-items:start;
+  }
+  .memories-copy h2{font-size:40px; line-height:1.15; margin-bottom:18px; color:var(--ink);}
+  .memories-copy p{color:var(--ink-soft); line-height:1.85; font-size:15px; margin-bottom:26px; max-width:340px;}
+
+  .timeline{
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    margin-bottom:34px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    top:19px; left:19px; right:19px;
+    height:0;
+    border-top:2px dashed rgba(217,79,110,0.45);
+    z-index:0;
+  }
+  .t-step{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    position:relative;
+    z-index:1;
+    width:19%;
+    text-align:center;
+  }
+  .t-icon{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:#fdf3ee;
+    border:1px solid rgba(201,138,75,0.5);
+    color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .t-icon svg{width:17px;height:17px;}
+  .t-dot{width:9px;height:9px;border-radius:50%;background:var(--rose-600); margin-top:-4px;}
+  .t-step span{font-size:12.5px; color:var(--ink); font-weight:500; letter-spacing:.3px;}
+
+  .memory-photos{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+  }
+  .memory-photo{
+    aspect-ratio:3/3.8;
+    background:#fff;
+    padding:8px 8px 8px;
+    border-radius:4px;
+    box-shadow:0 14px 25px rgba(58,15,26,0.15);
+  }
+  .memory-photo .mframe{
+    width:100%;height:100%;
+    border-radius:2px;
+    background:linear-gradient(150deg,#e9c9c1,#c88a86);
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.7);
+    overflow:hidden;
+  }
+  .memory-photo .mframe svg{width:22px;height:22px;}
+  .memory-photo .mframe img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  @media (max-width:960px){
+    .memories .container{grid-template-columns:1fr;}
+    .timeline{flex-wrap:wrap; gap:20px;}
+    .timeline::before{display:none;}
+    .t-step{width:30%;}
+    .memory-photos{grid-template-columns:repeat(3,1fr); }
+  }
+
+  /* ---------- 25 Reasons ---------- */
+  .reasons{
+    background:var(--cream);
+    padding:110px 0 100px;
+  }
+  .reasons .container{
+    display:grid;
+    grid-template-columns:0.7fr 1.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .reasons-copy h2{font-size:40px; line-height:1.15; margin-bottom:16px;}
+  .reasons-copy p{color:var(--ink-soft); line-height:1.85; font-size:15px; margin-bottom:26px; max-width:290px;}
+
+  .reason-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:18px;
+  }
+  .reasons-extra{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:18px;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height .7s ease, opacity .5s ease, margin-top .5s ease;
+  }
+  .reasons-extra.open{
+    max-height:2400px;
+    opacity:1;
+    margin-top:18px;
+  }
+  .reason-card{
+    background:#fff;
+    border-radius:16px;
+    padding:30px 18px;
+    text-align:center;
+    box-shadow:0 16px 30px rgba(58,15,26,0.08);
+    border:1px solid rgba(217,79,110,0.08);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .reason-card:hover{transform:translateY(-8px); box-shadow:0 22px 40px rgba(58,15,26,0.14);}
+  .reason-icon{
+    width:44px;height:44px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:var(--blush-100);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--rose-600);
+  }
+  .reason-icon svg{width:19px;height:19px;}
+  .reason-card p.title{
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink);
+    font-weight:500;
+    margin-bottom:20px;
+    min-height:48px;
+  }
+  .reason-num{
+    font-size:12px;
+    letter-spacing:1px;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .reasons-toggle{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:34px auto 0;
+    background:#fff;
+    border:1px solid rgba(217,79,110,0.3);
+    color:var(--rose-600);
+    padding:13px 28px;
+    border-radius:40px;
+    font-size:13.5px;
+    letter-spacing:.5px;
+    font-weight:500;
+    font-family:'Jost', sans-serif;
+    cursor:pointer;
+    transition:background .25s ease, color .25s ease, transform .25s ease;
+  }
+  .reasons-toggle:hover{background:var(--rose-600); color:#fff; transform:translateY(-2px);}
+  .reasons-toggle svg{width:14px;height:14px; transition:transform .35s ease;}
+  .reasons-toggle.open svg{transform:rotate(180deg);}
+
+  @media (max-width:960px){
+    .reasons .container{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Birthday Wishes ---------- */
+  .wishes{
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.08), transparent 55%),
+      linear-gradient(135deg, var(--rose-600), #b8395c);
+    padding:0;
+    overflow:hidden;
+  }
+  .wishes .container{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:0;
+    align-items:center;
+    max-width:1180px;
+    padding:0;
+  }
+  .wishes-photo{
+    position:relative;
+    height:560px;
+    background:linear-gradient(160deg,#c94f6e,#7d2540);
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.55);
+    overflow:hidden;
+  }
+  .wishes-photo svg{width:60px;height:60px;}
+  .wishes-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 25%;
+  }
+  .wishes-copy{
+    padding:80px 60px 80px 70px;
+    color:#fff;
+  }
+  .wishes-copy .eyebrow-label{color:#fbdbe2;}
+  .wishes-copy .eyebrow-label::before{background:#fbdbe2;}
+  .wishes-copy h2{font-size:42px; margin-bottom:20px; line-height:1.15;}
+  .wishes-copy p{opacity:.9; line-height:1.85; font-size:15px; margin-bottom:14px; max-width:420px;}
+  .wishes-copy .script{
+    display:block;
+    font-size:24px;
+    margin:18px 0 30px;
+    opacity:.95;
+  }
+
+  @media (max-width:900px){
+    .wishes .container{grid-template-columns:1fr;}
+    .wishes-photo{height:320px;}
+    .wishes-copy{padding:60px 30px;}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--maroon-950);
+    color:rgba(255,255,255,0.65);
+    padding:34px 0;
+    text-align:center;
+    font-size:13.5px;
+    position:relative;
+  }
+  footer strong{color:var(--rose-500); font-weight:500;}
+  footer .accent{color:var(--pink-400);}
+  .to-top{
+    position:absolute;
+    right:40px; top:50%;
+    transform:translateY(-50%);
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--rose-600);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @media (max-width:600px){
+    .to-top{display:none;}
+  }
+
+  @media (max-width:820px){
+    .hero .container, .about .container{grid-template-columns:1fr;}
+    .polaroid-stack{height:340px; margin:0 auto; max-width:420px;}
+    .container{padding:0 22px;}
+  }
+
+  @media (max-width:560px){
+    .polaroid-stack{transform:scale(.82); transform-origin:top center;}
+  }
+
+  @media (max-width:480px){
+    .container{padding:0 18px;}
+    header{padding:24px 0;}
+
+    .hero{padding:110px 0 60px;}
+    .hero-copy .eyebrow{font-size:17px;}
+    .hero-copy h1{font-size:52px;}
+    .hero-copy p{font-size:14px;}
+    .hero-blossoms{font-size:22px;}
+
+    .about{padding:80px 0;}
+    .about-copy h2{font-size:30px;}
+    .polaroid-stack{transform:scale(.68); transform-origin:top center; height:280px;}
+
+    .memories{padding:70px 0 50px;}
+    .memories-copy h2{font-size:28px;}
+    .t-step span{font-size:11px;}
+    .memory-photos{grid-template-columns:repeat(2,1fr);}
+
+    .reasons{padding:70px 0 60px;}
+    .reasons-copy h2{font-size:28px;}
+    .reasons-copy p{max-width:100%;}
+    .reason-cards, .reasons-extra{grid-template-columns:repeat(2,1fr);}
+
+    .wishes-copy h2{font-size:30px;}
+    .wishes-copy{padding:50px 22px;}
+    .wishes-photo{height:260px;}
+
+    footer{padding:28px 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="container">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg>
+      WINNING
+    </div>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About You</a></li>
+        <li><a href="#memories">Memories</a></li>
+        <li><a href="#reasons">Reasons</a></li>
+        <li><a href="#wishes">Wishes</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="floating-hearts">
+    <span style="top:14%; left:6%; animation-delay:0s;">♥</span>
+    <span style="top:22%; left:46%; animation-delay:1s; font-size:14px;">♥</span>
+    <span style="top:60%; left:3%; animation-delay:2s; font-size:16px;">♥</span>
+    <span style="top:75%; left:92%; animation-delay:1.5s;">♥</span>
+    <span style="top:34%; left:88%; animation-delay:.5s; font-size:14px;">♥</span>
+  </div>
+  <div class="container">
+    <div class="hero-copy">
+      <p class="eyebrow script">Happy 25th Birthday <svg viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg></p>
+      <h1>Winning</h1>
+      <svg class="divider" viewBox="0 0 150 14" fill="none"><path d="M0 7H60M90 7H150" stroke="#e8698a" stroke-width="1"/><path d="M65 7c0-4 5-6 10-3 5-3 10-1 10 3s-5 6-10 3c-5 3-10 1-10-3z" fill="#e8698a"/></svg>
+      <p>For twenty-five beautiful years, God has been writing a masterpiece&hellip; and today, we celebrate the amazing person you are.</p>
+      <a href="#about" class="btn btn-primary">This Is For You
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg>
+      </a>
+    </div>
+    <div class="hero-photo">
+      <div class="hero-photo-frame">
+        <img src="images/photo-hero.jpg" alt="Winning, close up portrait with pink glasses">
+        <div class="hero-blossoms">🌸🌸🌸🌸🌸🌸🌸</div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ===================== ABOUT YOU ===================== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="polaroid-stack">
+      <div class="polaroid p1">
+        <div class="tape"></div>
+        <div class="pframe"><img src="images/photo-orange.jpg" alt="Winning in an orange and cream ankara outfit"></div>
+      </div>
+      <div class="polaroid p2">
+        <div class="tape"></div>
+        <div class="pframe"><img src="images/photo-plaid.jpg" alt="Winning smiling in a red plaid shirt"></div>
+      </div>
+      <div class="polaroid p3">
+        <div class="tape"></div>
+        <div class="pframe"><img src="images/photo-event.jpg" alt="Winning making a peace sign at an outdoor event"></div>
+      </div>
+      <div class="heart-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow-label">ABOUT YOU</p>
+      <h2>Beautiful, Kind &amp; Truly You</h2>
+      <p>You are a rare gem, a blessing to everyone around you. Your heart is so pure, your soul so gentle, and your smile so precious.</p>
+      <p>Today, I celebrate YOU!</p>
+      <a href="#memories" class="btn btn-primary">Keep Scrolling
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MEMORIES ===================== -->
+<section class="memories" id="memories">
+  <div class="container">
+    <div class="memories-copy">
+      <p class="eyebrow-label">OUR MEMORIES</p>
+      <h2>Moments That Made Us</h2>
+      <p>From the little talks to the biggest milestones, every memory with you is a treasure I hold close to my heart.</p>
+      <a href="#reasons" class="btn btn-primary">More Memories
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg>
+      </a>
+    </div>
+    <div class="memories-body">
+      <div class="timeline">
+        <div class="t-step">
+          <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+          <div class="t-dot"></div>
+          <span>First Conversation</span>
+        </div>
+        <div class="t-step">
+          <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="t-dot"></div>
+          <span>Late Night Calls</span>
+        </div>
+        <div class="t-step">
+          <div class="t-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg></div>
+          <div class="t-dot"></div>
+          <span>Special Moments</span>
+        </div>
+        <div class="t-step">
+          <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V9l6-5 6 5v12M10 21v-6h4v6"/></svg></div>
+          <div class="t-dot"></div>
+          <span>Church Together</span>
+        </div>
+        <div class="t-step">
+          <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg></div>
+          <div class="t-dot"></div>
+          <span>Many More&hellip;</span>
+        </div>
+      </div>
+      <div class="memory-photos">
+        <div class="memory-photo"><div class="mframe"><img src="images/memory-1-couple-glass.jpg" alt="Winning and Victor together outside a glass building"></div></div>
+        <div class="memory-photo"><div class="mframe"><img src="images/memory-2-couple-jersey.jpg" alt="Winning and Victor in matching green jerseys, mirror selfie"></div></div>
+        <div class="memory-photo"><div class="mframe"><img src="images/photo-hero.jpg" alt="Winning, close up portrait with pink glasses" style="object-position:center 15%;"></div></div>
+        <div class="memory-photo"><div class="mframe"><img src="images/memory-3-victor-phone.jpg" alt="Victor holding his phone, showing a sweet message to Winning"></div></div>
+        <div class="memory-photo"><div class="mframe"><img src="images/memory-4-couple-leaning.jpg" alt="Winning leaning on Victor's shoulder outside a building"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 25 REASONS ===================== -->
+<section class="reasons" id="reasons">
+  <div class="container">
+    <div class="reasons-copy">
+      <p class="eyebrow-label">25 REASONS</p>
+      <h2>Why You Are So Special</h2>
+      <p>Here are 25 reasons why you mean the world to me &mdash; and honestly, I could keep going.</p>
+    </div>
+    <div>
+      <div class="reason-cards" id="reasonsPreview">
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg></div>
+          <p class="title">You have a beautiful heart.</p>
+          <span class="reason-num">01</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/></svg></div>
+          <p class="title">You make every day better.</p>
+          <span class="reason-num">02</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l4 3 6-7 6 7 4-3-2 11H4z"/></svg></div>
+          <p class="title">You are strong, yet so gentle.</p>
+          <span class="reason-num">03</span>
+        </div>
+      </div>
+
+      <div class="reasons-extra" id="reasonsExtra">
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+          <p class="title">You inspire me to be better.</p>
+          <span class="reason-num">04</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 10c.4 0 .5-.5.5-1s-.1-1-.5-1-.5.5-.5 1 .1 1 .5 1zM15.5 10c.4 0 .5-.5.5-1s-.1-1-.5-1-.5.5-.5 1 .1 1 .5 1zM8 14s1.3 2 4 2 4-2 4-2"/></svg></div>
+          <p class="title">Your smile is my peace.</p>
+          <span class="reason-num">05</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <p class="title">You listen without judging.</p>
+          <span class="reason-num">06</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 9.5c.4 0 .5-.5.5-1s-.1-1-.5-1-.5.5-.5 1 .1 1 .5 1zM16 9.5c.4 0 .5-.5.5-1s-.1-1-.5-1-.5.5-.5 1 .1 1 .5 1zM7.5 13.5s1.7 3 4.5 3 4.5-3 4.5-3"/></svg></div>
+          <p class="title">Your laughter is contagious.</p>
+          <span class="reason-num">07</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <p class="title">You always show up when it matters.</p>
+          <span class="reason-num">08</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+          <p class="title">You see the good in everyone.</p>
+          <span class="reason-num">09</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.2 6.8H21l-5.6 4.2 2.2 6.8L12 15.6 6.4 19.8l2.2-6.8L3 8.8h6.8z"/></svg></div>
+          <p class="title">You're wiser than your years.</p>
+          <span class="reason-num">10</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg></div>
+          <p class="title">You give the best hugs.</p>
+          <span class="reason-num">11</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c-2 3-3 5.2-3 7a3 3 0 006 0c0-1.8-1-4-3-7z"/><path d="M6 14c0 4 3 7 6 7s6-3 6-7"/></svg></div>
+          <p class="title">Your faith keeps us both grounded.</p>
+          <span class="reason-num">12</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/></svg></div>
+          <p class="title">You never stop dreaming big.</p>
+          <span class="reason-num">13</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l4 3 6-7 6 7 4-3-2 11H4z"/></svg></div>
+          <p class="title">You make hard days feel lighter.</p>
+          <span class="reason-num">14</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg></div>
+          <p class="title">Your kindness has no limits.</p>
+          <span class="reason-num">15</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l4 3 6-7 6 7 4-3-2 11H4z"/></svg></div>
+          <p class="title">You celebrate other people's wins.</p>
+          <span class="reason-num">16</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4M21 12v6a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2h11"/></svg></div>
+          <p class="title">You're honest, even when it's hard.</p>
+          <span class="reason-num">17</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg></div>
+          <p class="title">You know how to forgive.</p>
+          <span class="reason-num">18</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+          <p class="title">Your energy lights up every room.</p>
+          <span class="reason-num">19</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <p class="title">You're endlessly patient with me.</p>
+          <span class="reason-num">20</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/></svg></div>
+          <p class="title">You chase your goals fearlessly.</p>
+          <span class="reason-num">21</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 10c.4 0 .5-.5.5-1s-.1-1-.5-1-.5.5-.5 1 .1 1 .5 1zM15.5 10c.4 0 .5-.5.5-1s-.1-1-.5-1-.5.5-.5 1 .1 1 .5 1zM8 14s1.3 2 4 2 4-2 4-2"/></svg></div>
+          <p class="title">You make ordinary days feel special.</p>
+          <span class="reason-num">22</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg></div>
+          <p class="title">You love loudly and truly.</p>
+          <span class="reason-num">23</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l4 3 6-7 6 7 4-3-2 11H4z"/></svg></div>
+          <p class="title">You keep growing, year after year.</p>
+          <span class="reason-num">24</span>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/></svg></div>
+          <p class="title">You are simply, wonderfully you.</p>
+          <span class="reason-num">25</span>
+        </div>
+      </div>
+
+      <button class="reasons-toggle" id="reasonsToggle">
+        <span id="reasonsToggleLabel">See All 25</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BIRTHDAY WISHES ===================== -->
+<section class="wishes" id="wishes">
+  <div class="container">
+    <div class="wishes-photo">
+      <img src="images/photo-plaid.jpg" alt="Winning smiling with her hands to her face, celebrating her birthday">
+    </div>
+    <div class="wishes-copy">
+      <p class="eyebrow-label">BIRTHDAY WISHES</p>
+      <h2>Cheers To 25 Years!</h2>
+      <p>May this new chapter bring you more joy, more love, more success, and all the desires of your heart.</p>
+      <span class="script">You deserve the best, always!</span>
+      <a href="#" class="btn btn-light">Happy Birthday, Winning!
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C.8 10.2 1.4 6.6 4.4 5.1c2.4-1.2 4.9-.2 6.1 1.6.4.6.8 1.3 1.5 1.3s1.1-.7 1.5-1.3c1.2-1.8 3.7-2.8 6.1-1.6 3 1.5 3.6 5.1 1.7 7.8C18.7 16.65 12 21 12 21z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  Made with love for the most amazing <strong>Winning</strong>. Happy 25th Birthday! <span class="accent">♥</span><br>
+  Always cheering you on. Forever choosing you. &mdash; Victor
+  <a href="#home" class="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+</footer>
+<script>
+  // Mobile nav toggle
+  (function(){
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('siteNav');
+    const overlay = document.getElementById('navOverlay');
+
+    function closeNav(){
+      nav.classList.remove('open');
+      toggle.classList.remove('open');
+      overlay.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function openNav(){
+      nav.classList.add('open');
+      toggle.classList.add('open');
+      overlay.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    toggle.addEventListener('click', () => {
+      nav.classList.contains('open') ? closeNav() : openNav();
+    });
+    overlay.addEventListener('click', closeNav);
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+  })();
+
+  // 25 Reasons expand/collapse
+  (function(){
+    const toggle = document.getElementById('reasonsToggle');
+    const extra = document.getElementById('reasonsExtra');
+    const label = document.getElementById('reasonsToggleLabel');
+    const section = document.getElementById('reasons');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = extra.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      label.textContent = isOpen ? 'Show Less' : 'See All 25';
+      if(!isOpen){
+        section.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  })();
+</script>
+</body>
+</html>
